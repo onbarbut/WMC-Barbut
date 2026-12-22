@@ -1,0 +1,193 @@
+/* ===================================================================
+   KM3-05 Flexbox — Der Merch-Stand
+   Regel: kein height, kein position. Das Layout trägt nur Flexbox.
+   =================================================================== */
+
+:root {
+    --grund: #f7f5f0;
+    --tinte: #1b1a17;
+    --karte: #ffffff;
+    --linie: #ded8cb;
+    --gedaempft: #55504a;
+    --akzent: #7a3fb5;
+    --akzent-hell: #efe3fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--grund);
+    color: var(--tinte);
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------- a) Kopfleiste */
+
+.leiste {
+    display: flex;              /* Logo und Navigation bilden eine Leiste */
+    align-items: center;        /* senkrecht mittig (Querachse) */
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    background: var(--tinte);
+    color: var(--grund);
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.links {
+    display: flex;
+    gap: 1.25rem;
+    margin-left: auto;          /* frisst den ganzen freien Platz → nach rechts */
+}
+
+.links a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.links a:hover,
+.links a:focus-visible {
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------- b) Hero */
+
+.hero {
+    display: flex;
+    align-items: center;        /* Bild und Text senkrecht zentriert */
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.hero .bild {
+    flex: 0 0 14rem;            /* genau 14rem: nicht wachsen, nicht schrumpfen */
+    aspect-ratio: 1;            /* quadratisch: Höhe = Breite, ohne height */
+    display: flex;              /* zentriert den Platzhaltertext */
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    background: #e6dfd2;
+    border: 1px dashed #b7ad9b;
+    border-radius: 0.5rem;
+    color: #6d6659;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.hero .text {
+    flex: 1 1 18rem;            /* nimmt den Rest ein */
+}
+
+.hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+}
+
+.hero p {
+    margin: 0 0 1rem;
+}
+
+.knopf {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--akzent);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.knopf:hover,
+.knopf:focus-visible {
+    background: #5f2c92;
+}
+
+/* ---------------------------------------------- c) Produktstreifen */
+
+.streifen {
+    display: flex;
+    flex-wrap: wrap;            /* bricht um, wenn der Platz nicht reicht */
+    gap: 1rem;                  /* gleiche Abstände, außen keiner */
+    padding: 0 2rem 3rem;
+    /* align-items: stretch ist der Standard → alle Karten gleich hoch */
+}
+
+.karte {
+    flex: 1 1 14rem;            /* Wunschbreite 14rem, wächst gleichmäßig */
+    display: flex;
+    flex-direction: column;     /* die Karte ist selbst eine Flexbox-Spalte */
+    gap: 0.4rem;
+    padding: 1rem 1.1rem;
+    background: var(--karte);
+    border: 1px solid var(--linie);
+    border-radius: 0.5rem;
+}
+
+.karte-kopf {
+    display: flex;
+    justify-content: space-between;   /* Badge rechts neben der Überschrift */
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.karte h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.karte p {
+    margin: 0;
+    color: var(--gedaempft);
+}
+
+.badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--akzent-hell);
+    color: var(--akzent);
+    font-size: 0.75rem;
+}
+
+.karte .preis {
+    margin-top: auto;           /* schiebt den Preis an den unteren Rand */
+    padding-top: 0.5rem;
+    color: var(--tinte);
+    font-weight: 700;
+}
+
+/* Verbindung zu KM3-04: letzte Karte ohne neue Klasse anders umrahmt */
+.karte:last-child {
+    border: 2px dashed var(--akzent);
+}
+
+/* -------------------------------------------------------- d) Schmal */
+
+@media (max-width: 700px) {
+    .leiste {
+        flex-wrap: wrap;            /* Kopfleiste darf umbrechen */
+    }
+
+    .links {
+        margin-left: 0;
+    }
+
+    .hero {
+        flex-direction: column;     /* Bild oben, Text darunter */
+        align-items: stretch;
+    }
+
+    .hero .bild {
+        flex: none;
+        aspect-ratio: 16 / 9;
+    }
+
+    .hero .text {
+        flex: none;                 /* sonst wirkt flex-basis als Höhe */
+    }
+}

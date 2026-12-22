@@ -1,0 +1,174 @@
+/* ===================================================================
+   KM3-06 CSS Grid — Die Termine-Seite
+   Regel: kein position, kein float, kein height.
+   Das Gerüst trägt ein Raster, die Kopfleiste und die Karten Flexbox.
+   =================================================================== */
+
+:root {
+    --grund: #f7f5f0;
+    --tinte: #1b1a17;
+    --karte: #ffffff;
+    --linie: #ded8cb;
+    --gedaempft: #55504a;
+    --akzent: #7a3fb5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--grund);
+    color: var(--tinte);
+    line-height: 1.6;
+}
+
+/* ------------------------------------------------------- a) Gerüst */
+
+.seite {
+    display: grid;
+    grid-template-columns: 12rem 1fr;       /* links 12rem, rechts der Rest */
+    grid-template-rows: auto 1fr auto;      /* Kopf/Fuß nach Inhalt, Mitte füllt */
+    grid-template-areas:
+        "kopf kopf"
+        "plan termine"
+        "fuss fuss";
+    gap: 1rem;
+    min-height: 100dvh;                     /* Fuß sitzt unten, auch bei wenig Inhalt */
+    padding: 1rem;
+}
+
+.kopf    { grid-area: kopf; }
+.plan    { grid-area: plan; }
+.termine { grid-area: termine; }
+.fuss    { grid-area: fuss; }
+
+/* Kopfleiste: Flexbox aus KM3-05 */
+.kopf {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--tinte);
+    color: var(--grund);
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.links {
+    display: flex;
+    gap: 1.25rem;
+    margin-left: auto;                      /* Navigation nach rechts */
+}
+
+.links a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.links a:hover,
+.links a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Plan-Spalte */
+.plan {
+    align-self: start;                      /* nur so hoch wie der Inhalt */
+    padding: 1rem;
+    background: var(--karte);
+    border: 1px solid var(--linie);
+    border-radius: 0.5rem;
+}
+
+.plan h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+.plan ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+/* ------------------------------------------------ b) Kartenraster */
+
+.termine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    align-content: start;                   /* Karten oben, nicht über die Zelle verteilt */
+}
+
+/* -------------------------------------------- c) Karteninhalt */
+
+.karte {
+    display: flex;
+    flex-direction: column;                 /* Flexbox-Spalte: Titel, Text, Preis */
+    gap: 0.4rem;
+    padding: 1rem;
+    background: var(--karte);
+    border: 1px solid var(--linie);
+    border-radius: 0.5rem;
+}
+
+.karte h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.karte p {
+    margin: 0;
+    color: var(--gedaempft);
+}
+
+.karte .preis {
+    margin-top: auto;                       /* frisst den freien Platz → Preis unten */
+    padding-top: 0.5rem;
+    color: var(--tinte);
+    font-weight: 700;
+}
+
+/* Verbindung zu KM3-04: letzte Karte ohne neue Klasse anders umrahmt */
+.karte:last-child {
+    border: 2px dashed var(--akzent);
+}
+
+/* Fuß */
+.fuss {
+    padding: 0.75rem 1.5rem;
+    background: var(--karte);
+    border: 1px solid var(--linie);
+    border-radius: 0.5rem;
+}
+
+.fuss p {
+    margin: 0;
+    color: var(--gedaempft);
+}
+
+/* -------------------------------------------------------- d) Schmal */
+
+@media (max-width: 720px) {
+    .seite {
+        grid-template-columns: 1fr;         /* eine Spalte */
+        grid-template-areas:
+            "kopf"
+            "plan"
+            "termine"
+            "fuss";
+    }
+
+    .kopf {
+        flex-wrap: wrap;
+    }
+
+    .links {
+        margin-left: 0;
+    }
+}
